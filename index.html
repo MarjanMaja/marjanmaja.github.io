@@ -525,13 +525,27 @@
           gallery.scrollIntoView();
           let loaded = 0;
           let failed = 0;
-          for (let number = 1; number <= 20; number++) {
+          const filenames = [
+            "Photo 06-11-2026, 09 15 04.jpg",
+            "Photo 06-11-2026, 10 21 52.jpg",
+            "Photo 06-11-2026, 10 32 22.jpg",
+            "Photo 06-11-2026, 12 36 37.jpg",
+            "Photo 06-11-2026, 14 13 20.jpg",
+            "Photo 06-11-2026, 14 18 08.jpg",
+            "Photo 06-11-2026, 15 28 53.jpg",
+            "Photo 06-11-2026, 15 49 48.jpg",
+            "Photo 06-11-2026, 16 09 53.jpg",
+            "Photo 06-11-2026, 16 17 10.jpg",
+            "Photo 06-11-2026, 16 54 49.jpg",
+            "Photo 06-11-2026, 16 55 11.jpg",
+          ];
+          for (const [index, filename] of filenames.entries()) {
             const link = document.createElement('a');
-            link.href = 'assets/img/2ndConference/' + number + '.jpg';
+            link.href = 'assets/img/2ndConference/' + encodeURIComponent(filename);
             link.className = 'col-6 col-md-4 col-lg-3';
             link.hidden = true;
             const photo = new Image();
-            photo.alt = 'Second International Conference in Struga, photo ' + number;
+            photo.alt = 'Second International Conference in Struga, photo ' + (index + 1);
             photo.style.cssText = 'width:100%; aspect-ratio:4/3; object-fit:cover';
             photo.onload = () => {
               loaded++;
@@ -540,7 +554,7 @@
             };
             photo.onerror = () => {
               failed++;
-              if (failed === 20 && loaded === 0) status.textContent = 'Conference photos are coming soon.';
+              if (failed === filenames.length && loaded === 0) status.textContent = 'Conference photos are coming soon.';
             };
             link.appendChild(photo);
             grid.appendChild(link);
