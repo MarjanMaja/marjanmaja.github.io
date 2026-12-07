@@ -138,7 +138,7 @@
 			<h3>NEWS</h3>
 			<ul>
 
-				<li>SECOND INTERNATIONAL CONFERENCE in STRUGA - <a href="assets/img/International Conference Num.2.jpg">LINK</a></li>
+				<li>SECOND INTERNATIONAL CONFERENCE in STRUGA - <a href="assets/img/International Conference Num.2.jpg">LINK</a> · <a href="#struga-photos">View conference photos</a></li>
 				<li>FIRST BALKAN CONFERENCE IN STRUGA - <a href="assets/img/BalkanConference.jpg">LINK</a></li>
 				<li>THE XII CONGRESS OF BALKAN GEOPHYSICAL SOCIETY -  <a href="https://collaborative-writers-413165.framer.app">LINK</a></li>
 			</ul>
@@ -505,6 +505,52 @@
 
       </div>
     </section><!-- End Counts Section -->
+
+    <section id="struga-photos" aria-labelledby="struga-title" hidden style="scroll-margin-top: 80px">
+      <div class="container">
+        <h2 id="struga-title">Second International Conference in Struga</h2>
+        <h3>Conference photos</h3>
+        <p id="struga-status" role="status">Loading photos…</p>
+        <div id="struga-grid" class="row g-3"></div>
+      </div>
+    </section>
+    <script>
+      (() => {
+        const gallery = document.getElementById('struga-photos');
+        const grid = document.getElementById('struga-grid');
+        const status = document.getElementById('struga-status');
+        function openGallery() {
+          if (location.hash !== '#struga-photos' || !gallery.hidden) return;
+          gallery.hidden = false;
+          gallery.scrollIntoView();
+          let loaded = 0;
+          let failed = 0;
+          for (let number = 1; number <= 20; number++) {
+            const link = document.createElement('a');
+            link.href = 'assets/img/2ndConference/' + number + '.jpg';
+            link.className = 'col-6 col-md-4 col-lg-3';
+            link.hidden = true;
+            const photo = new Image();
+            photo.alt = 'Second International Conference in Struga, photo ' + number;
+            photo.style.cssText = 'width:100%; aspect-ratio:4/3; object-fit:cover';
+            photo.onload = () => {
+              loaded++;
+              link.hidden = false;
+              status.hidden = true;
+            };
+            photo.onerror = () => {
+              failed++;
+              if (failed === 20 && loaded === 0) status.textContent = 'Conference photos are coming soon.';
+            };
+            link.appendChild(photo);
+            grid.appendChild(link);
+            photo.src = link.href;
+          }
+        }
+        window.addEventListener('hashchange', openGallery);
+        openGallery();
+      })();
+    </script>
 
     <!-- ======= Testimonials Section ======= -->
     <section id="testimonials" class="testimonials">
