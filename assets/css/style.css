@@ -1087,6 +1087,7 @@ section {
 
 .testimonials .testimonial-item p {
   font-style: italic;
+  text-align: center;
   margin: 0 auto 15px auto;
   color: #eee;
 }
