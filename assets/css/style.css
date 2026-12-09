@@ -1111,16 +1111,32 @@ section {
 
 @media (min-width: 1024px) {
   .testimonials {
-     height: 500px;;
+    height: 500px;
+    padding: 0;
   }
+
   .testimonials .swiper {
     height: 500px;
   }
-}
 
-@media (min-width: 992px) {
+  .testimonials .swiper-slide {
+    display: grid;
+    place-items: center;
+  }
+
+  .testimonials .testimonial-item {
+    width: 100%;
+    text-align: center;
+  }
+
   .testimonials .testimonial-item p {
-    width: 80%;
+    margin: 0 auto;
+  }
+
+  .testimonials .swiper-pagination {
+    position: absolute;
+    bottom: 20px;
+    margin: 0;
   }
 }
 
